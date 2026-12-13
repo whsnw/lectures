@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лекция 7. Работа с контентом: графика, иконографика, UI-киты | Web & Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+	    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div class="logo">Web<span>&</span>Design</div>
+        <nav class="main-nav">
+            <a href="index.html">Главная</a>
+            <a href="module1.html">Модуль 1</a>
+            <a href="module2.html" class="active">Модуль 2</a>
+            <a href="module3.html">Модуль 3</a>
+            <a href="module4.html">Модуль 4</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <div class="page-grid">
+
+        <article class="lecture-article">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a><span>/</span>
+                <a href="module2.html">Модуль 2</a><span>/</span>
+                Лекция 7
+            </div>
+
+            <h1 class="lecture-title">Работа с контентом: графика, иконографика, UI-киты</h1>
+
+            <div class="lecture-meta">
+                <span class="tag">Модуль 2</span>
+                <span>Лекция 7 из 16</span>
+                <span>~ 45 минут</span>
+            </div>
+
+            <h2>Зачем дизайнеру разбираться в форматах графики</h2>
+            <p>
+                Кажется, что «форматы — это дело разработчика». На практике — нет. Дизайнер
+                отдаёт макет с картинками, и именно от его решений зависит:
+            </p>
+            <ul>
+                <li><strong>Скорость загрузки</strong> страницы. Тяжёлые картинки = медленный сайт = потерянные пользователи и низкий SEO.</li>
+                <li><strong>Качество отображения.</strong> Плохо подобранный формат = «мыло» вместо фото или «лесенка» вместо иконки.</li>
+                <li><strong>Стоимость хостинга и трафика.</strong> Каждый мегабайт — деньги.</li>
+            </ul>
+            <blockquote>
+                Правило: <strong>лучший формат — это тот, который делает файл минимальным,
+                но не портит картинку</strong>. Не «самый современный», а «подходящий под задачу».
+            </blockquote>
+
+            <h2>Растровая графика: JPEG, PNG, WebP, AVIF</h2>
+            <p>
+                <span class="key-term">Растровая графика</span> — изображение из пикселей.
+                Подходит для фотографий, сложных иллюстраций, скриншотов. Не масштабируется без потери качества.
+            </p>
+
+            <h3>Сравнение форматов</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Формат</th>
+                        <th>Прозрачность</th>
+                        <th>Сжатие</th>
+                        <th>Когда использовать</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>JPEG</td>
+                        <td>Нет</td>
+                        <td>С потерями</td>
+                        <td>Фотографии, сложные изображения без прозрачности</td>
+                    </tr>
+                    <tr>
+                        <td>PNG</td>
+                        <td>Да</td>
+                        <td>Без потерь</td>
+                        <td>Изображения с прозрачностью, скриншоты, простые иллюстрации</td>
+                    </tr>
+                    <tr>
+                        <td>WebP</td>
+                        <td>Да</td>
+                        <td>С потерями и без</td>
+                        <td>Современная замена JPEG и PNG — на 25–35% легче при том же качестве</td>
+                    </tr>
+                    <tr>
+                        <td>AVIF</td>
+                        <td>Да</td>
+                        <td>С потерями и без</td>
+                        <td>Самый новый формат — ещё легче WebP, но поддержка чуть хуже</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Стратегия на практике</h3>
+            <ul>
+                <li><strong>Основной</strong> — WebP. Поддерживается всеми актуальными браузерами с 2020 года.</li>
+                <li><strong>Прогрессивный</strong> — AVIF. Для современных браузеров, fallback на WebP.</li>
+                <li><strong>JPEG</strong> — только как fallback для очень старых браузеров (IE и т.п.).</li>
+                <li><strong>PNG</strong> — когда нужна прозрачность и это иконка/логотип. Иначе — SVG или WebP.</li>
+            </ul>
+
+            <h3>Как подключается в HTML</h3>
+            <pre><code>&lt;picture&gt;
+    &lt;source srcset="image.avif" type="image/avif"&gt;
+    &lt;source srcset="image.webp" type="image/webp"&gt;
+    &lt;img src="image.jpg" alt="Описание"&gt;
+&lt;/picture&gt;</code></pre>
+            <p>
+                Браузер сам выберет первый поддерживаемый формат. Пользователь получит
+                самый лёгкий из возможных.
+            </p>
+
+            <h2>Векторная графика: SVG</h2>
+            <p>
+                <span class="key-term">Векторная графика</span> — изображение из математических
+                кривых. Масштабируется без потери качества, весит копейки.
+            </p>
+            <p>
+                Основной формат — <strong>SVG (Scalable Vector Graphics)</strong>. Это не «картинка»,
+                а <strong>XML-код</strong>, который встраивается прямо в HTML.
+            </p>
+
+            <h3>Что рисовать в SVG</h3>
+            <ul>
+                <li><strong>Иконки.</strong> Любые: от стрелок до сложных пиктограмм.</li>
+                <li><strong>Логотипы.</strong> Если логотип «плоский» — только SVG. Растр здесь — плохой выбор.</li>
+                <li><strong>Простые иллюстрации.</strong> Геометрия, паттерны, линии.</li>
+                <li><strong>Диаграммы и графики.</strong> SVG-библиотеки (D3.js, Chart.js) строят графики именно на нём.</li>
+            </ul>
+
+            <h3>Почему SVG лучше растра для иконок</h3>
+            <ul>
+                <li><strong>Масштаб.</strong> Иконка 16 px и 64 px — один файл. Никакого «мыла».</li>
+                <li><strong>Вес.</strong> Простая иконка — 0.5–2 КБ против 5–15 КБ у PNG.</li>
+                <li><strong>Цвет через CSS.</strong> Иконку можно перекрашивать: <code>fill: currentColor</code> — и она подхватит цвет текста.</li>
+                <li><strong>Анимация.</strong> SVG анимируется через CSS и JavaScript.</li>
+            </ul>
+
+            <blockquote>
+                Если иконка или логотип может быть вектором — <strong>она должна быть вектором</strong>.
+                Растр здесь — почти всегда ошибка.
+            </blockquote>
+
+            <h3>Как использовать SVG</h3>
+            <p>Три способа:</p>
+            <ul>
+                <li><strong>Как <code>&lt;img&gt;</code>.</strong> <code>&lt;img src="icon.svg" alt=""&gt;</code>. Просто, но нельзя перекрашивать через CSS.</li>
+                <li><strong>Инлайн в HTML.</strong> Код SVG вставляется в разметку. Полный контроль — можно менять цвет, анимировать.</li>
+                <li><strong>SVG-спрайт.</strong> Один файл со всеми иконками, подключённый через <code>&lt;use&gt;</code>. Эффективно для больших проектов.</li>
+            </ul>
+
+            <pre><code>&lt;!-- Инлайн SVG --&gt;
+&lt;svg width="24" height="24" viewBox="0 0 24 24" fill="none"&gt;
+    &lt;path d="M12 2L2 22h20L12 2z" fill="currentColor"/&gt;
+&lt;/svg&gt;</code></pre>
+            <p>
+                <code>fill="currentColor"</code> — ключевая строчка. Иконка возьмёт цвет
+                от родительского текста, и её можно перекрасить одной CSS-строкой.
+            </p>
+
+            <h2>Оптимизация изображений</h2>
+            <p>
+                Даже правильный формат можно «убить» неправильной оптимизацией. Основные правила:
+            </p>
+
+            <h3>Размер имеет значение</h3>
+            <ul>
+                <li><strong>Не загружать 4K-фото в блок 400 px.</strong> Реальный размер картинки не должен превышать её отображаемый размер в 2 раза (для Retina).</li>
+                <li><strong>Использовать <code>srcset</code> и <code>sizes</code>.</strong> Отдавать разные размеры картинки под разные экраны.</li>
+                <li><strong>Lazy loading.</strong> Атрибут <code>loading="lazy"</code> — картинка загружается при подходе к ней скроллом, а не сразу.</li>
+            </ul>
+
+            <h3>Инструменты</h3>
+            <ul>
+                <li><strong>Squoosh</strong> (Google) — онлайн-сжатие, показывает сравнение «до/после».</li>
+                <li><strong>TinyPNG / TinyJPG</strong> — быстрое сжатие PNG и JPEG.</li>
+                <li><strong>SVGO</strong> — оптимизация SVG, убирает лишний код из экспорта Figma/Illustrator.</li>
+                <li><strong>ImageOptim (macOS)</strong>, <strong>FileOptimizer (Windows)</strong> — локальные утилиты.</li>
+            </ul>
+
+            <blockquote>
+                Проверка: открой DevTools → вкладка Network → фильтр Img. Если какая-то картинка
+                весит больше 200–300 КБ и это не баннер-«герой» — её надо сжать.
+            </blockquote>
+
+            <h2>Иконографика: система, а не набор</h2>
+            <p>
+                <span class="key-term">Иконографика</span> — это не «набор красивых картинок».
+                Это <strong>система</strong>, где все иконки подчиняются одним правилам.
+            </p>
+
+            <h3>Правила иконочной системы</h3>
+            <ul>
+                <li><strong>Единый стиль.</strong> Все иконки — либо контурные, либо заливные, либо с одной толщиной линии. Смешивать нельзя.</li>
+                <li><strong>Единая сетка.</strong> Все иконки рисуются на одном «модуле»: 16, 20, 24, 32 px. Сетка = иконки выглядят «как одна семья».</li>
+                <li><strong>Единая толщина линии.</strong> Если обводка 2 px — она везде 2 px. Не 1.5 и не 2.3.</li>
+                <li><strong>Единые отступы.</strong> Внутри иконки — одинаковая «воздушная» рамка. Иконка не должна «упираться» в края холста.</li>
+                <li><strong>Оптические правки.</strong> Круглая иконка рядом с квадратной должна быть чуть больше по размеру — чтобы казаться равной. Это нормально.</li>
+            </ul>
+
+            <h3>Где брать иконки</h3>
+            <ul>
+                <li><strong>Feather Icons</strong> — контурные, тонкие, минимализм.</li>
+                <li><strong>Lucide</strong> — форк Feather, активно развивается.</li>
+                <li><strong>Heroicons</strong> — набор от команды Tailwind CSS (в двух стилях: контур и заливка).</li>
+                <li><strong>Material Icons</strong> — Google, огромный набор, «материальный» стиль.</li>
+                <li><strong>Phosphor Icons</strong> — очень гибкий, много весов.</li>
+                <li><strong>Iconify</strong> — мега-библиотека, объединяющая десятки наборов.</li>
+            </ul>
+
+            <blockquote>
+                Правило: <strong>один проект — один набор иконок</strong>. Смешивание
+                Feather + Material + ручных иконок = визуальный хаос. Даже если каждая
+                иконка «красивая» по отдельности.
+            </blockquote>
+
+            <h2>UI-kit: что это и зачем</h2>
+            <p>
+                <span class="key-term">UI-kit</span> — библиотека готовых визуальных компонентов
+                (кнопки, инпуты, карточки, чекбоксы) с заданными состояниями и размерами.
+            </p>
+
+            <h3>Что входит в UI-kit</h3>
+            <ul>
+                <li><strong>Цвета.</strong> Палитра с названиями и назначением (primary, secondary, background, error, success).</li>
+                <li><strong>Типографика.</strong> Набор стилей: h1–h6, body, caption, button.</li>
+                <li><strong>Иконки.</strong> Систематизированный набор в одном стиле.</li>
+                <li><strong>Компоненты.</strong> Кнопки, инпуты, дропдауны, чекбоксы, карточки — со всеми состояниями (hover, active, focus, disabled, error).</li>
+                <li><strong>Отступы и сетка.</strong> Правила (8px-шаг, 12-колоночная сетка и т.д.).</li>
+                <li><strong>Радиусы, тени.</strong> Единые для всего проекта.</li>
+            </ul>
+
+            <h3>Зачем это нужно</h3>
+            <ul>
+                <li><strong>Скорость.</strong> Не надо каждый раз рисовать кнопку с нуля. Взял готовую — перетащил в макет.</li>
+                <li><strong>Единообразие.</strong> Все кнопки одного типа выглядят одинаково на всех страницах.</li>
+                <li><strong>Масштабируемость.</strong> Сайт растёт — UI-kit растёт вместе с ним, без «зоопарка» компонентов.</li>
+                <li><strong>Связь с разработкой.</strong> Разработчику проще, когда в макете 5 кнопок, а не 47 разных.</li>
+            </ul>
+
+            <blockquote>
+                Без UI-kita через полгода в проекте появляются «5 синих кнопок с разными
+                оттенками синего и разными радиусами». И никто не помнит, почему так вышло.
+            </blockquote>
+
+            <h2>Дизайн-система: следующий уровень UI-kita</h2>
+            <p>
+                <span class="key-term">Дизайн-система</span> — это UI-kit + правила + документация +
+                код. Более широкое понятие.
+            </p>
+
+            <h3>Отличия</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>UI-kit</th>
+                        <th>Дизайн-система</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Что это</td>
+                        <td>Набор компонентов в макете</td>
+                        <td>Компоненты + правила + документация + код</td>
+                    </tr>
+                    <tr>
+                        <td>Охват</td>
+                        <td>Визуальный слой</td>
+                        <td>Визуал + UX-паттерны + tone of voice + брендинг</td>
+                    </tr>
+                    <tr>
+                        <td>Кто использует</td>
+                        <td>Дизайнеры</td>
+                        <td>Дизайнеры + разработчики + продакт + контент</td>
+                    </tr>
+                    <tr>
+                        <td>Примеры</td>
+                        <td>Figma-файл с кнопками и инпутами</td>
+                        <td>Material Design, Apple HIG, Carbon, Polaris</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Известные дизайн-системы</h3>
+            <ul>
+                <li><strong>Material Design</strong> (Google) — самая распространённая в мире.</li>
+                <li><strong>Apple Human Interface Guidelines</strong> — стандарт для iOS и macOS.</li>
+                <li><strong>Carbon Design System</strong> (IBM) — корпоративная, для enterprise-продуктов.</li>
+                <li><strong>Polaris</strong> (Shopify) — для e-commerce.</li>
+                <li><strong>Ant Design</strong> (Alibaba) — популярна в Азии и для админок.</li>
+                <li><strong>Fluent</strong> (Microsoft) — Windows, Office, Azure.</li>
+            </ul>
+
+            <h3>Зачем это в рекламном продукте</h3>
+            <p>
+                Если у бренда несколько сайтов, лендингов, промо-страниц — без дизайн-системы
+                они выглядят как «продукты разных компаний». Дизайн-система удерживает
+                визуальное единство при росте.
+            </p>
+            <p>
+                В малом бизнесе полноценная дизайн-система — редкость. Но <strong>UI-kit в Figma
+                должен быть в любом проекте</strong>, даже если это один лендинг: через месяц
+                вы сами скажете себе спасибо.
+            </p>
+
+            <h2>Итоги лекции</h2>
+            <ul>
+                <li>JPEG — для фото, PNG — для прозрачности, WebP — современный универсал, AVIF — самый лёгкий (с fallback).</li>
+                <li>SVG — для иконок и логотипов, <code>fill: currentColor</code> — для гибкой перекраски.</li>
+                <li>Оптимизация: реальный размер ≤ 2× отображаемого, lazy loading, Squoosh/SVGO.</li>
+                <li>Иконографика = система в одном стиле и на одной сетке. Один проект — один набор.</li>
+                <li>UI-kit — библиотека компонентов с состояниями. Экономит время и держит единообразие.</li>
+                <li>Дизайн-система = UI-kit + правила + документация + код. Нужна, когда проектов много.</li>
+            </ul>
+
+            <nav class="lecture-nav">
+                <a href="lecture6.html">
+                    <span class="label">← Назад</span>
+                    <span class="title">Лекция 6. Типографика и колористика</span>
+                </a>
+                <a href="lecture8.html" class="next">
+                    <span class="label">Следующая →</span>
+                    <span class="title">Лекция 8. Инструментарий: Figma</span>
+                </a>
+            </nav>
+        </article>
+
+        <aside class="lecture-sidebar">
+            <div class="sidebar-block">
+                <h4>Модуль 2</h4>
+                <div class="module-progress"><span style="width: 75%;"></span></div>
+                <div class="progress-label">3 из 4 лекций</div>
+                <ul class="lecture-list">
+                    <li><a href="lecture5.html"><span class="lec-num">05</span>Визуальный язык интерфейсов</a></li>
+                    <li><a href="lecture6.html"><span class="lec-num">06</span>Типографика и колористика</a></li>
+                    <li><a href="lecture7.html" class="current"><span class="lec-num">07</span>Графика и UI-киты</a></li>
+                    <li><a href="lecture8.html"><span class="lec-num">08</span>Инструментарий: Figma</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-block">
+                <h4>О курсе</h4>
+                <p style="font-size:14px;color:var(--text-muted);margin:0;">
+                    Практический курс для дизайнеров-рекламистов: от аналитики до запуска
+                    цифрового продукта.
+                </p>
+            </div>
+        </aside>
+
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="container">© 2026 Web & Design — курс для 3 курса «Реклама и дизайн»</div>
+</footer>
+
+</body>
+</html>

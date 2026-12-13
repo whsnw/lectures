@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лекция 15. Оптимизация, веб-аналитика и SEO | Web & Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+	    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div class="logo">Web<span>&</span>Design</div>
+        <nav class="main-nav">
+            <a href="index.html">Главная</a>
+            <a href="module1.html">Модуль 1</a>
+            <a href="module2.html">Модуль 2</a>
+            <a href="module3.html">Модуль 3</a>
+            <a href="module4.html" class="active">Модуль 4</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <div class="page-grid">
+
+        <article class="lecture-article">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a><span>/</span>
+                <a href="module4.html">Модуль 4</a><span>/</span>
+                Лекция 15
+            </div>
+
+            <h1 class="lecture-title">Оптимизация, веб-аналитика и SEO</h1>
+
+            <div class="lecture-meta">
+                <span class="tag">Модуль 4</span>
+                <span>Лекция 15 из 16</span>
+                <span>~ 55 минут</span>
+            </div>
+
+            <h2>Почему сайт нужно готовить к запуску</h2>
+            <p>
+                Сайт «работает у меня на ноутбуке» — это не готовый продукт. На реальном
+                трафике выясняется: он медленно грузится, у него плохой SEO, не подключена
+                аналитика, и никто не знает, откуда приходят пользователи.
+            </p>
+            <p>
+                Запуск — это <strong>три параллельных процесса</strong>:
+            </p>
+            <ul>
+                <li><strong>Оптимизация скорости.</strong> Быстрая загрузка = меньше отказов = выше конверсия.</li>
+                <li><strong>SEO.</strong> Чтобы сайт находили в поиске.</li>
+                <li><strong>Аналитика.</strong> Чтобы понимать, что происходит и что улучшать.</li>
+            </ul>
+
+            <h2>Скорость загрузки: почему это критично</h2>
+            <p>
+                Скорость — не «перфекционизм разработчика». Это <strong>деньги</strong>.
+            </p>
+            <ul>
+                <li><strong>1 секунда задержки</strong> снижает конверсию на ~7% (исследование Akamai).</li>
+                <li><strong>53%</strong> пользователей уходят, если сайт грузится дольше 3 секунд (Google).</li>
+                <li><strong>Google</strong> учитывает скорость в ранжировании с 2010 года.</li>
+                <li><strong>Реклама.</strong> Медленный лендинг = дороже клик, ниже ROI (рекламные системы «штрафуют» за плохой опыт).</li>
+            </ul>
+            <blockquote>
+                Правило: <strong>если сайт грузится дольше 3 секунд — вы уже теряете деньги</strong>.
+                Каждый мегабайт и каждая лишняя секунда — это упущенная конверсия.
+            </blockquote>
+
+            <h2>Google PageSpeed и Core Web Vitals</h2>
+            <p>
+                <span class="key-term">Google PageSpeed Insights</span> — бесплатный инструмент,
+                который измеряет скорость и удобство сайта по метрикам <strong>Core Web Vitals</strong>.
+            </p>
+
+            <h3>Три ключевые метрики (Core Web Vitals)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Метрика</th>
+                        <th>Что измеряет</th>
+                        <th>Хорошо</th>
+                        <th>Плохо</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>LCP</strong><br>Largest Contentful Paint</td>
+                        <td>Когда загрузился самый крупный элемент (обычно hero-картинка)</td>
+                        <td>до 2.5 с</td>
+                        <td>больше 4 с</td>
+                    </tr>
+                    <tr>
+                        <td><strong>INP</strong><br>Interaction to Next Paint</td>
+                        <td>Отзывчивость интерфейса на действия пользователя</td>
+                        <td>до 200 мс</td>
+                        <td>больше 500 мс</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CLS</strong><br>Cumulative Layout Shift</td>
+                        <td>«Дёрганье» вёрстки при загрузке (элементы «прыгают»)</td>
+                        <td>до 0.1</td>
+                        <td>больше 0.25</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Что делать по каждой метрике</h3>
+            <ul>
+                <li><strong>LCP:</strong> сжать hero-картинку, использовать WebP/AVIF, подключить preload для главного изображения, убрать блокирующие скрипты из <code>&lt;head&gt;</code>.</li>
+                <li><strong>INP:</strong> убрать тяжёлый JavaScript с главной, оптимизировать обработчики событий, разбить длинные скрипты.</li>
+                <li><strong>CLS:</strong> указывать <code>width</code> и <code>height</code> у картинок, не вставлять баннеры «поверх» загруженного контента, использовать <code>aspect-ratio</code> для медиа.</li>
+            </ul>
+
+            <h2>Как ускорить сайт: чек-лист</h2>
+
+            <h3>1. Картинки</h3>
+            <ul>
+                <li>Формат <strong>WebP</strong> или <strong>AVIF</strong> вместо JPEG/PNG.</li>
+                <li>Реальный размер ≤ 2× отображаемого.</li>
+                <li><code>loading="lazy"</code> для всего, что ниже первого экрана.</li>
+                <li><code>preload</code> для hero-картинки.</li>
+            </ul>
+
+            <h3>2. Шрифты</h3>
+            <ul>
+                <li>Формат <strong>WOFF2</strong>.</li>
+                <li>Подключать <strong>только нужные начертания</strong> (не 8 весов, если используешь 3).</li>
+                <li><code>font-display: swap</code> — показ системного шрифта, пока грузится свой.</li>
+                <li><code>preconnect</code> к серверу шрифтов.</li>
+            </ul>
+
+            <h3>3. CSS и JS</h3>
+            <ul>
+                <li>Минимизировать файлы (minify).</li>
+                <li>Убрать неиспользуемый CSS.</li>
+                <li><code>defer</code> для скриптов.</li>
+                <li>Не подключать 10 библиотек «на всякий случай».</li>
+            </ul>
+
+            <h3>4. Кэширование и CDN</h3>
+            <ul>
+                <li><strong>Кэш браузера</strong> — статические файлы кэшируются на стороне пользователя.</li>
+                <li><strong>CDN</strong> — раздача контента с ближайшего сервера к пользователю.</li>
+                <li><strong>Серверное кэширование</strong> — для динамических сайтов.</li>
+            </ul>
+
+            <h3>5. Хостинг</h3>
+            <ul>
+                <li>Не экономь на хостинге. Медленный сервер — медленный сайт.</li>
+                <li>Включай HTTP/2, сжатие gzip/brotli.</li>
+            </ul>
+
+            <blockquote>
+                Проверка за 30 секунд: открой сайт в <strong>PageSpeed Insights</strong>
+                (pagespeed.web.dev). Если LCP &gt; 3 с — есть над чем работать.
+            </blockquote>
+
+            <h2>SEO: что важно на техническом уровне</h2>
+            <p>
+                <span class="key-term">SEO (Search Engine Optimization)</span> — оптимизация
+                сайта под поисковые системы. Глобально — отдельная дисциплина, но <strong>дизайнеру</strong>
+                нужно понимать базовые вещи.
+            </p>
+
+            <h3>Что влияет на SEO (базово)</h3>
+            <ul>
+                <li><strong>Скорость загрузки.</strong> Core Web Vitals — часть рейтинга.</li>
+                <li><strong>Семантика HTML.</strong> <code>h1</code>, <code>h2</code>, <code>article</code>, <code>nav</code> — помогают роботам.</li>
+                <li><strong>Мета-теги.</strong> <code>&lt;title&gt;</code> и <code>&lt;meta name="description"&gt;</code> — заголовок и описание в выдаче.</li>
+                <li><strong>Alt-тексты.</strong> Описание картинок — важно и для SEO, и для a11y.</li>
+                <li><strong>Адаптивность.</strong> С 2019 Google использует mobile-first индексацию.</li>
+                <li><strong>HTTPS.</strong> Обязателен. Без него — предупреждение «не защищён».</li>
+                <li><strong>Структура URL.</strong> Читаемые адреса: <code>/blog/kak-sdelat-lending</code>, а не <code>/?p=1234</code>.</li>
+                <li><strong>Внутренние ссылки.</strong> Перелинковка страниц помогает роботам.</li>
+            </ul>
+
+            <h3>Мета-теги: пример</h3>
+            <pre><code>&lt;head&gt;
+    &lt;title&gt;Веб-дизайн для рекламы — курс для 3 курса&lt;/title&gt;
+    &lt;meta name="description" content="16 лекций по веб-дизайну и фронтенду: от UX-исследований до запуска и аналитики."&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;link rel="canonical" href="https://site.ru/"&gt;
+&lt;/head&gt;</code></pre>
+            <ul>
+                <li><strong><code>&lt;title&gt;</code></strong> — 50–60 символов, ключевой запрос + бренд.</li>
+                <li><strong><code>description</code></strong> — 140–160 символов, «продающее» описание. Не влияет напрямую на позиции, но влияет на CTR в выдаче.</li>
+                <li><strong><code>canonical</code></strong> — «главный» адрес страницы (если есть дубликаты).</li>
+            </ul>
+
+            <h3>Что НЕ надо делать в SEO</h3>
+            <ul>
+                <li><strong>Переспам ключевыми словами.</strong> Google и Яндекс давно это распознают.</li>
+                <li><strong>Скрытый текст.</strong> Белый на белом — бан.</li>
+                <li><strong>Клоакинг.</strong> Показывать роботам одно, пользователям другое — бан.</li>
+                <li><strong>Покупать ссылки массово.</strong> Работает всё хуже, риск бана высокий.</li>
+            </ul>
+
+            <h2>Веб-аналитика: зачем и что</h2>
+            <p>
+                <span class="key-term">Веб-аналитика</span> — сбор и анализ данных о поведении
+                пользователей на сайте. Без неё вы <strong>не знаете, что происходит</strong>:
+                откуда приходят люди, что они делают, где уходят.
+            </p>
+
+            <h3>Основные системы</h3>
+            <ul>
+                <li><strong>Яндекс.Метрика</strong> — стандарт в России. Вебвизор (запись действий), тепловые карты, цели, e-commerce.</li>
+                <li><strong>Google Analytics 4 (GA4)</strong> — стандарт в мире. Событийная модель, интеграция с Google Ads.</li>
+                <li><strong>Пиксели соцсетей</strong> — VK Pixel, Facebook Pixel (Meta), TikTok Pixel — для ретаргетинга.</li>
+                <li><strong>Специализированные</strong> — Hotjar (тепловые карты и записи), Mixpanel (продуктовая аналитика), Amplitude.</li>
+            </ul>
+
+            <h3>Что показывает аналитика</h3>
+            <ul>
+                <li><strong>Трафик.</strong> Сколько людей, откуда (поиск, реклама, соцсети, прямые заходы).</li>
+                <li><strong>Поведение.</strong> Какие страницы смотрят, сколько времени проводят, где уходят (отказы).</li>
+                <li><strong>Конверсии.</strong> Сколько заявок, покупок, подписок. Какая конверсия (CR = conversions / sessions).</li>
+                <li><strong>Воронка.</strong> На каком шаге теряется больше всего пользователей.</li>
+                <li><strong>Устройства.</strong> Доля мобильных, десктопа, планшетов. Какие браузеры.</li>
+            </ul>
+
+            <h2>Подключение счётчиков</h2>
+            <p>
+                Ставится код счётчика в <code>&lt;head&gt;</code> или через <strong>Google Tag Manager</strong>
+                (GTM) — «менеджер тегов», через который удобно управлять всеми счётчиками и пикселями.
+            </p>
+
+            <h3>Яндекс.Метрика: пример</h3>
+            <pre><code>&lt;script&gt;
+    (function(m,e,t,r,i,k,a){/* ...код счётчика... */})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(XXXXXXXX, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+&lt;/script&gt;</code></pre>
+            <p>
+                <code>XXXXXXXX</code> — номер счётчика (получаешь при создании в Метрике).
+            </p>
+
+            <h3>Google Analytics 4: пример</h3>
+            <pre><code>&lt;script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"&gt;&lt;/script&gt;
+&lt;script&gt;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+&lt;/script&gt;</code></pre>
+
+            <h2>Тегирование событий</h2>
+            <p>
+                <span class="key-term">Событие (event)</span> в аналитике — это <strong>действие
+                пользователя</strong>: клик по кнопке, отправка формы, просмотр видео, скролл до блока.
+            </p>
+            <p>
+                Счётчик по умолчанию считает просмотры страниц. Но чтобы понять, <strong>что именно</strong>
+                делают пользователи, нужно <strong>тегировать события</strong>.
+            </p>
+
+            <h3>Ключевые события для рекламного сайта</h3>
+            <ul>
+                <li><strong>Клик по CTA-кнопке.</strong> «Оставить заявку», «Купить».</li>
+                <li><strong>Отправка формы.</strong> Самое важное — это конверсия.</li>
+                <li><strong>Клик по телефону / email.</strong> Готовность связаться.</li>
+                <li><strong>Скролл.</strong> Дочитал ли до ключевого блока.</li>
+                <li><strong>Клик по ссылке в соцсети.</strong> Уход в другой канал.</li>
+                <li><strong>Просмотр видео.</strong> Вовлечённость.</li>
+                <li><strong>Звонок через виджет.</strong> Прямая конверсия.</li>
+            </ul>
+
+            <h3>Пример тегирования в GA4</h3>
+            <pre><code>&lt;button onclick="gtag('event', 'submit_form', {
+    form_name: 'callback',
+    page: 'home'
+});"&gt;Отправить&lt;/button&gt;</code></pre>
+            <p>
+                При клике в GA4 отправляется событие <code>submit_form</code> с параметрами.
+                Дальше в отчётах видно, сколько таких событий было, с каких страниц.
+            </p>
+
+            <h3>Пример в Яндекс.Метрике</h3>
+            <pre><code>&lt;button onclick="ym(XXXXXXXX, 'reachGoal', 'SUBMIT_FORM');"&gt;Отправить&lt;/button&gt;</code></pre>
+            <p>
+                <code>reachGoal</code> — «достижение цели». Цели настраиваются в интерфейсе Метрики,
+                а в коде вызывается по имени.
+            </p>
+
+            <blockquote>
+                Правило: <strong>каждый важный клик должен быть целью</strong>. Иначе вы не поймёте,
+                какая реклама приносит заявки, а какая — просто трафик.
+            </blockquote>
+
+            <h2>Пиксели соцсетей</h2>
+            <p>
+                <span class="key-term">Пиксель</span> — фрагмент кода соцсети, который
+                <strong>фиксирует действия</strong> пользователя на вашем сайте и передаёт
+                данные в рекламный кабинет.
+            </p>
+
+            <h3>Зачем нужны</h3>
+            <ul>
+                <li><strong>Ретаргетинг.</strong> «Догнать» пользователя, который заходил на сайт, но не купил.</li>
+                <li><strong>Оптимизация рекламы.</strong> Рекламная система «учится» на данных: кто конвертируется, а кто нет.</li>
+                <li><strong>Аудитории.</strong> Создавать look-alike аудитории (похожие на ваших клиентов).</li>
+                <li><strong>Атрибуция.</strong> Понимать, какая реклама привела к конверсии.</li>
+            </ul>
+
+            <h3>Основные пиксели</h3>
+            <ul>
+                <li><strong>VK Pixel</strong> (бывший Top.Mail.Ru) — для VK Рекламы.</li>
+                <li><strong>Meta Pixel (Facebook/Instagram)</strong> — для Meta Ads.</li>
+                <li><strong>TikTok Pixel</strong> — для TikTok Ads.</li>
+                <li><strong>Google Ads Tag</strong> — для Google Ads.</li>
+                <li><strong>Яндекс.Метрика</strong> — тоже умеет передавать данные в Яндекс.Директ.</li>
+            </ul>
+
+            <blockquote>
+                <strong>Юридический момент:</strong> по GDPR и российскому законодательству
+                о персональных данных, для пикселей нужно <strong>согласие пользователя</strong>.
+                Поэтому на сайтах — cookie-баннеры и настройки приватности.
+            </blockquote>
+
+            <h2>Как выглядит «запуск» сайта: чек-лист</h2>
+
+            <h3>Технически</h3>
+            <ul>
+                <li>Все ссылки работают (нет 404).</li>
+                <li>Формы отправляются, письма приходят.</li>
+                <li>HTTPS настроен, редирект с HTTP.</li>
+                <li>Favicon стоит.</li>
+                <li>Robots.txt и sitemap.xml на месте.</li>
+                <li>Мета-теги title и description на каждой странице.</li>
+                <li>Мобильная версия проверена на реальном телефоне.</li>
+            </ul>
+
+            <h3>Скорость</h3>
+            <ul>
+                <li>PageSpeed Insights — зелёная зона или близко к ней.</li>
+                <li>LCP &lt; 2.5 с, INP &lt; 200 мс, CLS &lt; 0.1.</li>
+                <li>Картинки в WebP/AVIF, сжаты.</li>
+                <li>Шрифты — только нужные начертания, WOFF2.</li>
+            </ul>
+
+            <h3>Аналитика</h3>
+            <ul>
+                <li>Установлены Яндекс.Метрика и/или GA4.</li>
+                <li>Настроены цели на ключевые события.</li>
+                <li>Проверено, что данные идут (открыть отчёт «в реальном времени»).</li>
+                <li>Установлены пиксели соцсетей (если планируется реклама).</li>
+                <li>Настроен коллтрекинг (если важны звонки).</li>
+            </ul>
+
+            <h3>SEO</h3>
+            <ul>
+                <li>Title и description заполнены.</li>
+                <li>H1 — один на страницу.</li>
+                <li>Alt-тексты у картинок.</li>
+                <li>Сайт добавлен в Яндекс.Вебмастер и Google Search Console.</li>
+                <li>Sitemap.xml отправлен.</li>
+            </ul>
+
+            <h2>Итоги лекции</h2>
+            <ul>
+                <li>Скорость — не «перфекционизм», а деньги. 1 секунда задержки = −7% конверсии.</li>
+                <li>Core Web Vitals: LCP (до 2.5 с), INP (до 200 мс), CLS (до 0.1).</li>
+                <li>Оптимизация: картинки (WebP/AVIF, lazy), шрифты (WOFF2, swap), CSS/JS (minify, defer), кэш, CDN.</li>
+                <li>SEO: скорость, семантика, title/description, alt, адаптивность, HTTPS.</li>
+                <li>Аналитика: Яндекс.Метрика, GA4, пиксели соцсетей.</li>
+                <li>Цели/события — каждый важный клик должен быть целью.</li>
+                <li>Пиксели — для ретаргетинга и оптимизации рекламы. С согласием пользователя.</li>
+                <li>Запуск — это чек-лист: техника, скорость, аналитика, SEO.</li>
+            </ul>
+
+            <nav class="lecture-nav">
+                <a href="lecture14.html">
+                    <span class="label">← Назад</span>
+                    <span class="title">Лекция 14. No-Code и CMS</span>
+                </a>
+                <a href="lecture16.html" class="next">
+                    <span class="label">Следующая →</span>
+                    <span class="title">Лекция 16. Защита проектов и тренды</span>
+                </a>
+            </nav>
+        </article>
+
+        <aside class="lecture-sidebar">
+            <div class="sidebar-block">
+                <h4>Модуль 4</h4>
+                <div class="module-progress"><span style="width: 66%;"></span></div>
+                <div class="progress-label">2 из 3 лекций</div>
+                <ul class="lecture-list">
+                    <li><a href="lecture14.html"><span class="lec-num">14</span>No-Code и CMS</a></li>
+                    <li><a href="lecture15.html" class="current"><span class="lec-num">15</span>Оптимизация, аналитика, SEO</a></li>
+                    <li><a href="lecture16.html"><span class="lec-num">16</span>Защита проектов и тренды</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-block">
+                <h4>О курсе</h4>
+                <p style="font-size:14px;color:var(--text-muted);margin:0;">
+                    Практический курс для дизайнеров-рекламистов: от аналитики до запуска
+                    цифрового продукта.
+                </p>
+            </div>
+        </aside>
+
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="container">© 2026 Web & Design — курс для 3 курса «Реклама и дизайн»</div>
+</footer>
+
+</body>
+</html>
