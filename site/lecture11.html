@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лекция 11. Современная верстка: Flexbox и CSS Grid | Web & Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+	    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div class="logo">Web<span>&</span>Design</div>
+        <nav class="main-nav">
+            <a href="index.html">Главная</a>
+            <a href="module1.html">Модуль 1</a>
+            <a href="module2.html">Модуль 2</a>
+            <a href="module3.html" class="active">Модуль 3</a>
+            <a href="module4.html">Модуль 4</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <div class="page-grid">
+
+        <article class="lecture-article">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a><span>/</span>
+                <a href="module3.html">Модуль 3</a><span>/</span>
+                Лекция 11
+            </div>
+
+            <h1 class="lecture-title">Современная верстка: Flexbox и CSS Grid</h1>
+
+            <div class="lecture-meta">
+                <span class="tag">Модуль 3</span>
+                <span>Лекция 11 из 16</span>
+                <span>~ 55 минут</span>
+            </div>
+
+            <h2>До Flexbox и Grid: как верстали раньше</h2>
+            <p>
+                До 2017 года в CSS не было нормальных инструментов для раскладки. Дизайнеры
+                и разработчики мучились:
+            </p>
+            <ul>
+                <li><strong>Таблицы.</strong> Раскладка через <code>&lt;table&gt;</code> — работало, но это «костыль»: семантика таблицы не для раскладки.</li>
+                <li><strong>Float.</strong> <code>float: left</code> — блоки «плавали» влево. Приходилось чистить float, считать ширины вручную, ловить баги.</li>
+                <li><strong>Position absolute.</strong> Всё «прибито гвоздями» — не масштабируется, ломается на изменении контента.</li>
+            </ul>
+            <p>
+                Сейчас есть два «правильных» инструмента: <strong>Flexbox</strong> и <strong>CSS Grid</strong>.
+                Они решают почти все задачи раскладки. Старые подходы остались в legacy-проектах —
+                но в новом коде их не используют.
+            </p>
+
+            <h2>Flexbox: одномерная раскладка</h2>
+            <p>
+                <span class="key-term">Flexbox (Flexible Box Layout)</span> — система раскладки
+                в <strong>одном направлении</strong>: либо строка, либо колонка.
+            </p>
+            <p>
+                Идеально подходит для: навигационных меню, кнопок в ряд, карточек в строку,
+                выравнивания элементов по центру.
+            </p>
+
+            <h3>Как включить</h3>
+            <pre><code>.container {
+    display: flex;
+}</code></pre>
+            <p>
+                После этого <strong>все прямые дети</strong> контейнера становятся «flex-элементами»
+                и выстраиваются в ряд (по умолчанию — по горизонтали).
+            </p>
+
+            <h3>Оси Flexbox</h3>
+            <p>
+                Ключевое, что нужно понять: во Flexbox две оси.
+            </p>
+            <ul>
+                <li><strong>Главная ось (main axis)</strong> — по умолчанию горизонтальная.</li>
+                <li><strong>Поперечная ось (cross axis)</strong> — перпендикулярная главной.</li>
+            </ul>
+            <p>
+                Направление главной оси задаётся свойством <code>flex-direction</code>:
+            </p>
+            <ul>
+                <li><code>row</code> — слева направо (по умолчанию).</li>
+                <li><code>column</code> — сверху вниз.</li>
+                <li><code>row-reverse</code> — справа налево.</li>
+                <li><code>column-reverse</code> — снизу вверх.</li>
+            </ul>
+
+            <h3>Выравнивание по главной оси: <code>justify-content</code></h3>
+            <pre><code>.container {
+    display: flex;
+    justify-content: center;
+}</code></pre>
+            <ul>
+                <li><code>flex-start</code> — в начале (по умолчанию).</li>
+                <li><code>flex-end</code> — в конце.</li>
+                <li><code>center</code> — по центру.</li>
+                <li><code>space-between</code> — первый в начале, последний в конце, между — равные промежутки.</li>
+                <li><code>space-around</code> — равные промежутки вокруг каждого.</li>
+                <li><code>space-evenly</code> — равные промежутки между всеми, включая края.</li>
+            </ul>
+
+            <h3>Выравнивание по поперечной оси: <code>align-items</code></h3>
+            <ul>
+                <li><code>stretch</code> — растянуть по всей высоте (по умолчанию).</li>
+                <li><code>flex-start</code> — по верхнему краю.</li>
+                <li><code>flex-end</code> — по нижнему краю.</li>
+                <li><code>center</code> — по центру.</li>
+                <li><code>baseline</code> — по базовой линии текста.</li>
+            </ul>
+
+            <h3>Отступы между элементами: <code>gap</code></h3>
+            <p>
+                Раньше отступы делали через <code>margin</code> у каждого элемента и потом «убирали»
+                у последнего. Сейчас — просто <code>gap</code>:
+            </p>
+            <pre><code>.container {
+    display: flex;
+    gap: 16px;
+}</code></pre>
+            <p>
+                Работает и во Flexbox, и в Grid. Очень удобно.
+            </p>
+
+            <h3>Пример: центрирование элемента</h3>
+            <p>
+                Классическая задача «поставить блок по центру экрана» — раньше был болью.
+                Теперь — 4 строки:
+            </p>
+            <pre><code>.parent {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}</code></pre>
+
+            <h3>Свойства flex-элементов</h3>
+            <p>На детей контейнера действуют свои свойства:</p>
+            <ul>
+                <li><code>flex-grow</code> — насколько элемент «жадничает» до свободного места (0 — не тянется, 1 — тянется поровну).</li>
+                <li><code>flex-shrink</code> — может ли элемент сжиматься.</li>
+                <li><code>flex-basis</code> — базовый размер до распределения свободного места.</li>
+                <li><strong><code>flex: 1</code></strong> — сокращение: «тянись на всё свободное место». Самый частый случай.</li>
+                <li><code>order</code> — порядок элемента (можно визуально «переставить»).</li>
+                <li><code>align-self</code> — выравнивание конкретного элемента (переопределяет <code>align-items</code>).</li>
+            </ul>
+
+            <h2>CSS Grid: двумерная раскладка</h2>
+            <p>
+                <span class="key-term">CSS Grid (Grid Layout)</span> — система раскладки
+                в <strong>двух направлениях</strong> одновременно: строки и колонки.
+            </p>
+            <p>
+                Идеально подходит для: сеток карточек, страничных layout (header / sidebar / content),
+                галерей, дашбордов.
+            </p>
+
+            <h3>Как включить</h3>
+            <pre><code>.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}</code></pre>
+            <ul>
+                <li><code>display: grid</code> — включает сетку.</li>
+                <li><code>grid-template-columns: repeat(3, 1fr)</code> — три колонки равной ширины.</li>
+                <li><code>gap: 24px</code> — отступ между ячейками.</li>
+            </ul>
+
+            <h3>Что такое <code>fr</code></h3>
+            <p>
+                <span class="key-term">fr (fraction)</span> — «доля» свободного места.
+                Самая важная единица Grid.
+            </p>
+            <ul>
+                <li><code>grid-template-columns: 1fr 1fr 1fr</code> — 3 равные колонки.</li>
+                <li><code>grid-template-columns: 2fr 1fr</code> — первая колонка в 2 раза шире второй.</li>
+                <li><code>grid-template-columns: 200px 1fr</code> — фиксированная колонка 200 px + оставшееся место.</li>
+            </ul>
+            <p>
+                <code>fr</code> автоматически учитывает <code>gap</code>: если контейнер 1000 px,
+                gap 20 px, и 3 колонки по 1fr — каждая будет (1000 − 40) / 3 = 320 px.
+            </p>
+
+            <h3><code>repeat()</code> и <code>auto-fit</code></h3>
+            <p>
+                Для сетки карточек товаров часто используют «адаптивную» сетку без брейкпоинтов:
+            </p>
+            <pre><code>.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}</code></pre>
+            <ul>
+                <li><code>repeat(auto-fit, ...)</code> — «сколько влезет, столько колонок».</li>
+                <li><code>minmax(240px, 1fr)</code> — каждая колонка не меньше 240 px, но может расти.</li>
+            </ul>
+            <p>
+                Результат: на широком экране — 4 колонки, на среднем — 3, на узком — 2, на мобильном — 1.
+                <strong>Без медиазапросов.</strong> Это один из самых мощных приёмов современной вёрстки.
+            </p>
+
+            <h3>Строки и явная сетка</h3>
+            <pre><code>.layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 60px 1fr 40px;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    min-height: 100vh;
+    gap: 16px;
+}</code></pre>
+            <p>
+                Свойство <code>grid-template-areas</code> позволяет «нарисовать» layout текстом.
+                Очень наглядно. Элементы внутри привязываются через <code>grid-area</code>:
+            </p>
+            <pre><code>.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }</code></pre>
+
+            <h2>Когда Flexbox, а когда Grid</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Задача</th>
+                        <th>Инструмент</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Меню, кнопки в ряд, карточка «иконка + текст»</td>
+                        <td>Flexbox</td>
+                    </tr>
+                    <tr>
+                        <td>Сетка карточек товаров</td>
+                        <td>Grid</td>
+                    </tr>
+                    <tr>
+                        <td>Центрирование элемента</td>
+                        <td>Flexbox</td>
+                    </tr>
+                    <tr>
+                        <td>Layout страницы (header / sidebar / main / footer)</td>
+                        <td>Grid</td>
+                    </tr>
+                    <tr>
+                        <td>Одномерная раскладка (строка или колонка)</td>
+                        <td>Flexbox</td>
+                    </tr>
+                    <tr>
+                        <td>Двумерная раскладка (строки + колонки)</td>
+                        <td>Grid</td>
+                    </tr>
+                </tbody>
+            </table>
+            <blockquote>
+                Простое правило: <strong>Flexbox — для линий, Grid — для сеток</strong>.
+                Но на практике они отлично сочетаются: Grid для общей сетки, Flexbox
+                внутри каждой карточки.
+            </blockquote>
+
+            <h2>Практический пример: карточка товара</h2>
+            <p>
+                Типичная карточка товара — Flexbox в колонку:
+            </p>
+            <pre><code>.card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ede4f7;
+    border-radius: 12px;
+    padding: 20px;
+    gap: 12px;
+}
+
+.card__image {
+    width: 100%;
+    aspect-ratio: 1 / 1;   /* квадратная */
+    object-fit: cover;
+}
+
+.card__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.card__price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #7c3aed;
+    margin-top: auto;       /* прижимает цену к низу */
+}
+
+.card__button {
+    background: #7c3aed;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}</code></pre>
+            <ul>
+                <li><code>flex-direction: column</code> — элементы столбиком.</li>
+                <li><code>gap: 12px</code> — отступ между ними.</li>
+                <li><code>margin-top: auto</code> — магия: «прижми всё, что ниже, к низу карточки». Цена и кнопка всегда будут внизу, даже если у карточек разная высота.</li>
+            </ul>
+
+            <h2>Практический пример: навигационное меню</h2>
+            <pre><code>.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    border-bottom: 1px solid #ede4f7;
+}
+
+.nav__links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}</code></pre>
+            <p>
+                Логотип — слева, ссылки — справа. <code>justify-content: space-between</code>
+                разносит их по краям. Всё выровнено по центру по вертикали.
+            </p>
+
+            <h2>Типичные ошибки новичка</h2>
+            <ul>
+                <li><strong>Забыть <code>display: flex</code> на родителе.</strong> Свойства <code>justify-content</code> работают только если контейнер — flex.</li>
+                <li><strong>Путать <code>justify-content</code> и <code>align-items</code>.</strong> Первое — по главной оси, второе — по поперечной.</li>
+                <li><strong>Не понимать, что при <code>flex-direction: column</code> оси меняются местами.</strong> Главная ось становится вертикальной, и <code>justify-content</code> начинает выравнивать по вертикали.</li>
+                <li><strong>Использовать <code>float</code></strong>. В 2026 году — не надо. Есть Flexbox и Grid.</li>
+                <li><strong>Пытаться задать <code>grid-template-columns</code> на элементе без <code>display: grid</code>.</strong> Не сработает.</li>
+                <li><strong>Фиксированные высоты.</strong> Не задавай <code>height: 300px</code> карточке — пусть растягивается по контенту. Иначе длинный заголовок «вылезет».</li>
+            </ul>
+
+            <h2>Итоги лекции</h2>
+            <ul>
+                <li>Flexbox — одномерная раскладка (строка или колонка). Grid — двумерная (строки + колонки).</li>
+                <li>Flexbox: <code>display: flex</code>, <code>justify-content</code> (главная ось), <code>align-items</code> (поперечная), <code>gap</code>.</li>
+                <li>При <code>flex-direction: column</code> оси меняются местами.</li>
+                <li>Grid: <code>display: grid</code>, <code>grid-template-columns: repeat(3, 1fr)</code>, <code>gap</code>.</li>
+                <li><code>fr</code> — доля свободного места. <code>repeat(auto-fit, minmax(240px, 1fr))</code> — адаптивная сетка без медиазапросов.</li>
+                <li><code>grid-template-areas</code> — «рисование» layout текстом.</li>
+                <li>Правило: Flexbox — для линий, Grid — для сеток. Но лучше всего — вместе.</li>
+            </ul>
+
+            <nav class="lecture-nav">
+                <a href="lecture10.html">
+                    <span class="label">← Назад</span>
+                    <span class="title">Лекция 10. Стилизация: CSS3</span>
+                </a>
+                <a href="lecture12.html" class="next">
+                    <span class="label">Следующая →</span>
+                    <span class="title">Лекция 12. Адаптивность: Media Queries</span>
+                </a>
+            </nav>
+        </article>
+
+        <aside class="lecture-sidebar">
+            <div class="sidebar-block">
+                <h4>Модуль 3</h4>
+                <div class="module-progress"><span style="width: 60%;"></span></div>
+                <div class="progress-label">3 из 5 лекций</div>
+                <ul class="lecture-list">
+                    <li><a href="lecture9.html"><span class="lec-num">09</span>Анатомия страницы: HTML5</a></li>
+                    <li><a href="lecture10.html"><span class="lec-num">10</span>Стилизация: CSS3</a></li>
+                    <li><a href="lecture11.html" class="current"><span class="lec-num">11</span>Flexbox и CSS Grid</a></li>
+                    <li><a href="lecture12.html"><span class="lec-num">12</span>Адаптивность: Media Queries</a></li>
+                    <li><a href="lecture13.html"><span class="lec-num">13</span>JavaScript и анимации</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-block">
+                <h4>О курсе</h4>
+                <p style="font-size:14px;color:var(--text-muted);margin:0;">
+                    Практический курс для дизайнеров-рекламистов: от аналитики до запуска
+                    цифрового продукта.
+                </p>
+            </div>
+        </aside>
+
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="container">© 2026 Web & Design — курс для 3 курса «Реклама и дизайн»</div>
+</footer>
+
+</body>
+</html>

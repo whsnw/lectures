@@ -1,0 +1,694 @@
+/* ================= БАЗА ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #ffffff;
+    --bg-soft: #fdf4ff;         /* Очень нежный розово-сиреневый */
+    --bg-lilac: #f3e8ff;        /* Более насыщенный сиреневый фон */
+    --text: #1f1a2e;
+    --text-muted: #6e6486;
+    --border: #e9d5ff;          /* Более заметная сиреневая рамка */
+    --accent: #8b5cf6;          /* Яркий фиолетовый */
+    --accent-hover: #7c3aed;    /* Темнее для наведения */
+    --accent-pink: #ec4899;     /* Розовый для градиентов */
+    --accent-soft: #f3e8ff;
+    --code-bg: #2a1f3d;
+    --code-text: #e9e4f5;
+    --code-inline: #8b5cf6;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 17px;
+    min-width: 320px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+/* ================= HEADER ================= */
+.site-header {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+.logo span { color: var(--accent); }
+
+.main-nav {
+    display: flex;
+    gap: 28px;
+}
+.main-nav a {
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.15s;
+}
+.main-nav a:hover, .main-nav a.active {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* ================= LAYOUT ================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.page-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 60px;
+    padding: 50px 0 80px;
+}
+
+/* ================= ARTICLE ================= */
+.lecture-article {
+    max-width: 760px;
+}
+
+.breadcrumbs {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    letter-spacing: 0.02em;
+}
+.breadcrumbs a { color: var(--text-muted); }
+.breadcrumbs span { margin: 0 8px; }
+
+.lecture-title {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+
+.lecture-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+.lecture-meta .tag {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.lecture-article h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: 48px;
+    margin-bottom: 16px;
+    padding-left: 16px;
+    border-left: 4px solid var(--accent);
+    line-height: 1.3;
+}
+
+.lecture-article h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-top: 28px;
+    margin-bottom: 10px;
+}
+
+.lecture-article p {
+    margin-bottom: 16px;
+    color: #2a2438;
+}
+
+.lecture-article ul, .lecture-article ol {
+    margin: 12px 0 20px 22px;
+}
+.lecture-article li {
+    margin-bottom: 8px;
+}
+
+.lecture-article blockquote {
+    border-left: 3px solid var(--accent);
+    background: var(--bg-soft);
+    padding: 16px 20px;
+    margin: 20px 0;
+    color: var(--text-muted);
+    font-style: italic;
+    border-radius: 0 6px 6px 0;
+}
+
+.lecture-article code {
+    background: var(--bg-lilac);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.9em;
+    color: var(--code-inline);
+}
+
+.lecture-article pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 20px 24px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.lecture-article pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+.key-term {
+    border-bottom: 2px dotted var(--accent);
+    cursor: help;
+    font-weight: 500;
+}
+
+/* ================= СТИЛИ ДЛЯ КАРТИНОК ================= */
+.article-image {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin: 30px 0;
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.15);
+    display: block;
+}
+.image-caption {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: -20px;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+/* ================= TABLES ================= */
+.lecture-article table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 15px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.lecture-article th,
+.lecture-article td {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+}
+.lecture-article th {
+    background: var(--bg-lilac);
+    font-weight: 700;
+    color: var(--text);
+    font-size: 14px;
+}
+.lecture-article tbody tr:hover {
+    background: var(--bg-soft);
+}
+.lecture-article td:first-child {
+    font-weight: 500;
+}
+
+/* ================= SIDEBAR ================= */
+.lecture-sidebar {
+    position: sticky;
+    top: 90px;
+    align-self: start;
+}
+
+.sidebar-block {
+    background: var(--bg-soft);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+}
+
+.sidebar-block h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    font-weight: 700;
+}
+
+.module-progress {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+.module-progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-pink));
+    width: 25%;
+}
+.progress-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.lecture-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.lecture-list li {
+    margin-bottom: 4px;
+}
+.lecture-list a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.4;
+    transition: all 0.15s;
+}
+.lecture-list a:hover {
+    background: #fff;
+    color: var(--text);
+    text-decoration: none;
+}
+.lecture-list a.current {
+    background: linear-gradient(90deg, var(--accent), var(--accent-pink));
+    color: #fff;
+    font-weight: 600;
+}
+.lecture-list .lec-num {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-right: 6px;
+}
+
+/* ================= NAV BETWEEN LECTURES ================= */
+.lecture-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+}
+.lecture-nav a {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-width: 220px;
+    transition: all 0.15s;
+    background: #fff;
+}
+.lecture-nav a:hover {
+    border-color: var(--accent);
+    background: var(--bg-soft);
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(139, 92, 246, 0.1);
+}
+.lecture-nav .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+}
+.lecture-nav .title {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 15px;
+}
+.lecture-nav a.next {
+    text-align: right;
+    margin-left: auto;
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-soft);
+    padding: 30px 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* ================= HOME PAGE ================= */
+.hero {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--bg-lilac) 0%, var(--bg-soft) 100%);
+    position: relative;
+    overflow: hidden;
+}
+.hero h1 {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    max-width: 800px;
+}
+.hero p {
+    font-size: 19px;
+    color: var(--text-muted);
+    max-width: 700px;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 60px 0;
+}
+.module-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden; /* Чтобы картинка не вылезала за скругления */
+    transition: all 0.2s;
+    background: #fff;
+}
+.module-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 15px 30px rgba(139, 92, 246, 0.15);
+    transform: translateY(-4px);
+}
+/* Картинка внутри карточки модуля */
+.module-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+.module-card-content {
+    padding: 24px 28px;
+}
+.module-card .num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.module-card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 10px 0 12px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+.module-card p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+.module-card .count {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ================= MODULE PAGE ================= */
+.module-page-hero {
+    padding: 50px 0 40px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--bg-lilac) 0%, var(--bg-soft) 100%);
+}
+.module-page-hero .breadcrumbs {
+    margin-bottom: 24px;
+}
+.module-page-hero .module-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+.module-page-hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    max-width: 800px;
+}
+.module-page-hero p {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 720px;
+}
+
+.lectures-list {
+    padding: 50px 0 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.lecture-card {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 24px 28px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all 0.15s;
+    color: inherit;
+    text-decoration: none;
+    background: #fff;
+}
+.lecture-card:hover {
+    border-color: var(--accent);
+    background: var(--bg-soft);
+    text-decoration: none;
+    color: inherit;
+    transform: translateX(6px);
+    box-shadow: 0 5px 15px rgba(139, 92, 246, 0.05);
+}
+.lecture-card .lec-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 60px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+.lecture-card .lec-body {
+    flex: 1;
+}
+.lecture-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+.lecture-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+.lecture-card .lec-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    min-width: 80px;
+    text-align: right;
+    white-space: nowrap;
+}
+.lecture-card .lec-arrow {
+    font-size: 20px;
+    color: var(--accent);
+    margin-left: 8px;
+}
+.module-nav-bottom {
+    padding: 30px 0 80px;
+}
+
+/* ================= MOBILE ================= */
+.container { padding: 0 16px; }
+.header-inner { padding: 14px 16px; flex-wrap: wrap; gap: 12px; }
+.main-nav { gap: 14px; flex-wrap: wrap; }
+.main-nav a { font-size: 14px; }
+.hero { padding: 40px 0 30px; }
+.hero h1 { font-size: 30px; letter-spacing: -0.02em; }
+.hero p { font-size: 16px; }
+.modules-grid { grid-template-columns: 1fr; gap: 16px; padding: 30px 0; }
+.module-card img { height: 140px; }
+.module-card-content { padding: 18px; }
+.module-card h2 { font-size: 19px; }
+.page-grid { grid-template-columns: 1fr; gap: 30px; padding: 24px 0 50px; }
+.lecture-title { font-size: 28px; line-height: 1.2; }
+.lecture-article h2 { font-size: 21px; margin-top: 32px; padding-left: 12px; }
+.lecture-article h3 { font-size: 17px; margin-top: 22px; }
+.lecture-article p { font-size: 16px; }
+.lecture-meta { flex-wrap: wrap; gap: 10px; margin-bottom: 28px; padding-bottom: 18px; }
+.lecture-sidebar { position: static; }
+.sidebar-block { padding: 18px; margin-bottom: 14px; }
+.module-page-hero { padding: 28px 0 24px; }
+.module-page-hero h1 { font-size: 26px; }
+.module-page-hero p { font-size: 15px; }
+.lectures-list { padding: 24px 0 40px; gap: 12px; }
+.lecture-card { padding: 16px 18px; gap: 14px; flex-wrap: wrap; }
+.lecture-card .lec-number { font-size: 22px; min-width: 40px; }
+.lecture-card h3 { font-size: 16px; }
+.lecture-card p { font-size: 13px; }
+.lecture-card .lec-meta { font-size: 12px; min-width: auto; text-align: left; width: 100%; order: 3; }
+.lecture-card .lec-arrow { display: none; }
+.lecture-nav { flex-direction: column; gap: 12px; margin-top: 40px; padding-top: 24px; }
+.lecture-nav a { min-width: auto; width: 100%; }
+.lecture-nav a.next { text-align: left; margin-left: 0; }
+.lecture-article table { display: block; overflow-x: auto; white-space: nowrap; }
+.lecture-article th, .lecture-article td { white-space: normal; }
+.lecture-article pre { padding: 14px 16px; font-size: 13px; border-radius: 8px; }
+.lecture-article blockquote { padding: 14px 16px; margin: 16px 0; }
+.lecture-article ul, .lecture-article ol { margin-left: 18px; }
+.article-image { margin: 20px 0; border-radius: 8px; }
+.image-caption { margin-top: -14px; margin-bottom: 20px; font-size: 12px; }
+
+/* ================= ПЛАНШЕТ ================= */
+@media (min-width: 768px) {
+    .container { padding: 0 32px; }
+    .header-inner { padding: 16px 32px; flex-wrap: nowrap; }
+    .main-nav { gap: 22px; flex-wrap: nowrap; }
+    .hero { padding: 60px 0 45px; }
+    .hero h1 { font-size: 42px; }
+    .hero p { font-size: 18px; }
+    .modules-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 40px 0; }
+    .module-card img { height: 160px; }
+    .lecture-title { font-size: 36px; }
+    .lecture-article h2 { font-size: 24px; margin-top: 42px; }
+    .module-page-hero { padding: 40px 0 30px; }
+    .module-page-hero h1 { font-size: 36px; }
+    .module-page-hero p { font-size: 17px; }
+    .lecture-card { flex-wrap: nowrap; padding: 22px 24px; }
+    .lecture-card .lec-number { font-size: 28px; min-width: 52px; }
+    .lecture-card h3 { font-size: 18px; }
+    .lecture-card p { font-size: 14px; }
+    .lecture-card .lec-meta { min-width: 80px; text-align: right; width: auto; order: 0; }
+    .lecture-card .lec-arrow { display: block; }
+    .lecture-nav { flex-direction: row; gap: 0; }
+    .lecture-nav a { min-width: 220px; width: auto; }
+    .lecture-nav a.next { text-align: right; margin-left: auto; }
+}
+
+/* ================= ДЕСКТОП ================= */
+@media (min-width: 1100px) {
+    .container { padding: 0 40px; }
+    .header-inner { padding: 18px 40px; }
+    .main-nav { gap: 28px; }
+    .hero { padding: 80px 0 60px; }
+    .hero h1 { font-size: 52px; }
+    .hero p { font-size: 19px; }
+    .modules-grid { gap: 24px; padding: 60px 0; }
+    .module-card img { height: 200px; }
+    .page-grid { grid-template-columns: 1fr 300px; gap: 60px; padding: 50px 0 80px; }
+    .lecture-sidebar { position: sticky; }
+    .lecture-title { font-size: 42px; }
+    .lecture-article h2 { font-size: 26px; margin-top: 48px; }
+    .module-page-hero { padding: 50px 0 40px; }
+    .module-page-hero h1 { font-size: 42px; }
+    .module-page-hero p { font-size: 18px; }
+    .lectures-list { padding: 50px 0 60px; gap: 16px; }
+    .lecture-card { padding: 24px 28px; }
+}/* ================= ФИШКИ И АНИМАЦИИ ================= */
+
+/* 1. Индикатор прогресса чтения */
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    z-index: 999;
+}
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-pink));
+    width: 0%;
+    transition: width 0.1s;
+}
+
+/* 2. Кнопка "Наверх" */
+#backToTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    z-index: 99;
+    font-size: 24px;
+    border: none;
+    outline: none;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    padding: 15px 20px;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+    transition: all 0.3s;
+}
+#backToTopBtn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-5px);
+}
+
+/* 3. Плавное появление блоков */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

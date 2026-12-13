@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лекция 9. Анатомия веб-страницы: язык разметки HTML5 | Web & Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+	    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div class="logo">Web<span>&</span>Design</div>
+        <nav class="main-nav">
+            <a href="index.html">Главная</a>
+            <a href="module1.html">Модуль 1</a>
+            <a href="module2.html">Модуль 2</a>
+            <a href="module3.html" class="active">Модуль 3</a>
+            <a href="module4.html">Модуль 4</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+    <div class="page-grid">
+
+        <article class="lecture-article">
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a><span>/</span>
+                <a href="module3.html">Модуль 3</a><span>/</span>
+                Лекция 9
+            </div>
+
+            <h1 class="lecture-title">Анатомия веб-страницы: язык разметки HTML5</h1>
+
+            <div class="lecture-meta">
+                <span class="tag">Модуль 3</span>
+                <span>Лекция 9 из 16</span>
+                <span>~ 50 минут</span>
+            </div>
+
+            <h2>Что такое HTML и зачем он дизайнеру</h2>
+            <p>
+                <span class="key-term">HTML (HyperText Markup Language)</span> — язык
+                <strong>разметки</strong>, а не программирования. Он не «выполняет команды»,
+                а описывает <strong>структуру</strong> документа: что здесь заголовок, что —
+                параграф, а что — кнопка.
+            </p>
+            <p>
+                Дизайнеру HTML нужен по трём причинам:
+            </p>
+            <ul>
+                <li><strong>Понять, что реально можно сверстать.</strong> Многие «дизайнерские идеи» упираются в семантику: если нарисовать несуществующий элемент — разработчик будет страдать.</li>
+                <li><strong>Читать код.</strong> Не писать с нуля, а смотреть в DevTools, что происходит на странице, и понимать.</li>
+                <li><strong>Говорить с разработчиком на одном языке.</strong> «Здесь хедер, там main, ниже секция с карточками» — быстрее, чем «вот эта штука сверху».</li>
+            </ul>
+            <blockquote>
+                HTML — это <strong>скелет</strong>. CSS — «кожа и одежда». JavaScript — «мышцы».
+                Без скелета остальное не работает.
+            </blockquote>
+
+            <h2>Анатомия HTML-документа</h2>
+            <p>
+                Любая страница в интернете — это HTML-файл. Минимальный корректный документ
+                выглядит так:
+            </p>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Заголовок страницы&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Привет, мир!&lt;/h1&gt;
+    &lt;p&gt;Это первый абзац.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <h3>Что означает каждая строка</h3>
+            <ul>
+                <li><code>&lt;!DOCTYPE html&gt;</code> — говорит браузеру: «это HTML5». Без неё браузер может включить «режим совместимости» со старыми сайтами — и всё поедет.</li>
+                <li><code>&lt;html lang="ru"&gt;</code> — корневой элемент. <code>lang</code> — язык страницы (важно для скринридеров и SEO).</li>
+                <li><code>&lt;head&gt;</code> — «служебная» часть. Здесь то, что <strong>не видно</strong> на странице: кодировка, заголовок вкладки, подключение шрифтов и стилей.</li>
+                <li><code>&lt;meta charset="UTF-8"&gt;</code> — кодировка. UTF-8 поддерживает кириллицу, эмодзи, любые символы. Без этой строки русский текст может стать «кракозябрами».</li>
+                <li><code>&lt;meta name="viewport"&gt;</code> — критично для мобильных. Без неё телефон будет показывать десктопную версию, уменьшенную в 2 раза.</li>
+                <li><code>&lt;title&gt;</code> — заголовок вкладки браузера. Используется в поиске Google как заголовок сниппета.</li>
+                <li><code>&lt;body&gt;</code> — «тело» страницы. Всё, что видит пользователь, находится здесь.</li>
+            </ul>
+
+            <h2>Теги, атрибуты, элементы</h2>
+            <p>
+                <span class="key-term">Тег</span> — ключевое слово в угловых скобках. Теги бывают:
+            </p>
+            <ul>
+                <li><strong>Парные (контейнерные):</strong> <code>&lt;p&gt;...&lt;/p&gt;</code> — открывающий и закрывающий.</li>
+                <li><strong>Одиночные (void):</strong> <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;input&gt;</code> — без закрывающего.</li>
+            </ul>
+            <p>
+                <span class="key-term">Атрибут</span> — дополнительная информация внутри открывающего тега:
+            </p>
+            <pre><code>&lt;a href="https://example.com" target="_blank"&gt;Ссылка&lt;/a&gt;</code></pre>
+            <ul>
+                <li><code>href</code> — куда ведёт ссылка.</li>
+                <li><code>target="_blank"</code> — открыть в новой вкладке.</li>
+            </ul>
+            <p>
+                <span class="key-term">Элемент</span> — это тег + содержимое + атрибуты. Целиком:
+                <code>&lt;a href="..."&gt;текст&lt;/a&gt;</code> — один элемент.
+            </p>
+
+            <h2>Семантические теги HTML5</h2>
+            <p>
+                До HTML5 все блоки на странице делали через <code>&lt;div&gt;</code> с классами
+                <code>class="header"</code>, <code>class="footer"</code>. Браузер не понимал,
+                что где — только человек по названию класса.
+            </p>
+            <p>
+                HTML5 ввёл <span class="key-term">семантические теги</span> — теги, которые
+                <strong>сами говорят</strong> о своём назначении. Это как подписанные коробки
+                вместо безымянных.
+            </p>
+
+            <h3>Основные семантические теги</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Тег</th>
+                        <th>Назначение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;header&gt;</code></td>
+                        <td>Шапка страницы или раздела. Логотип, навигация, контакты.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;nav&gt;</code></td>
+                        <td>Блок навигации — меню, хлебные крошки.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;main&gt;</code></td>
+                        <td>Основное содержимое страницы. Один на страницу.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;article&gt;</code></td>
+                        <td>Самодостаточная единица контента: статья, пост в блоге, карточка товара, комментарий.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;section&gt;</code></td>
+                        <td>Тематический раздел внутри страницы или статьи.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;aside&gt;</code></td>
+                        <td>Дополнительный контент: боковая панель, сноски, рекламные блоки.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;footer&gt;</code></td>
+                        <td>Подвал страницы или раздела. Копирайт, ссылки, контакты.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code></td>
+                        <td>Изображение с подписью.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;time&gt;</code></td>
+                        <td>Дата или время (с машиночитаемым атрибутом).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Как выглядит семантическая страница</h3>
+            <pre><code>&lt;body&gt;
+    &lt;header&gt;
+        &lt;nav&gt;Меню&lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h1&gt;Название статьи&lt;/h1&gt;
+            &lt;p&gt;Текст статьи...&lt;/p&gt;
+        &lt;/article&gt;
+        &lt;aside&gt;Реклама&lt;/aside&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;© 2026&lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+            <p>
+                Даже <strong>без CSS</strong> эта страница читается: у неё есть шапка,
+                меню, статья, подвал. Скринридер правильно озвучит структуру.
+            </p>
+
+            <h2>Зачем семантика: SEO и доступность</h2>
+            <p>
+                Семантика — это не «мода» и не «для красоты». Она решает две практические задачи:
+            </p>
+
+            <h3>1. SEO-продвижение</h3>
+            <p>
+                Поисковые роботы Google и Яндекс не «видят» страницу как человек. Они
+                <strong>читают HTML</strong>. Семантические теги помогают им понять:
+            </p>
+            <ul>
+                <li>Что на странице главное (<code>&lt;main&gt;</code>).</li>
+                <li>Где заголовки и какова их иерархия (<code>h1</code> → <code>h2</code> → <code>h3</code>).</li>
+                <li>Где навигация (<code>&lt;nav&gt;</code>) — по ней строится структура сайта.</li>
+                <li>Где статья (<code>&lt;article&gt;</code>) — она попадает в «новости» и «блог».</li>
+            </ul>
+            <p>
+                Сайт на «дивах» робот понимает хуже. Это прямо влияет на позиции в поиске.
+            </p>
+
+            <h3>2. Доступность (a11y)</h3>
+            <p>
+                Скринридеры (программы для незрячих пользователей) «слушают» HTML,
+                а не видят CSS. Семантические теги дают им «карту» страницы:
+            </p>
+            <ul>
+                <li><code>&lt;nav&gt;</code> — «навигация». Скринридер объявит это вслух.</li>
+                <li><code>&lt;main&gt;</code> — «основной контент». Пользователь может сразу перейти к нему, минуя меню.</li>
+                <li><code>&lt;button&gt;</code> — кнопка. Если это <code>&lt;div&gt;</code> с onclick — скринридер не поймёт, что это кнопка.</li>
+            </ul>
+            <blockquote>
+                Быстрый тест семантики: открой страницу, нажми <code>Ctrl+U</code> (посмотреть код).
+                Если в разметке сплошные <code>&lt;div&gt;</code> — это «диванный» сайт.
+                Если видны <code>header/nav/main/article/footer</code> — сделано правильно.
+            </blockquote>
+
+            <h2>Основные теги контента</h2>
+
+            <h3>Заголовки: h1–h6</h3>
+            <pre><code>&lt;h1&gt;Главный заголовок страницы&lt;/h1&gt;
+&lt;h2&gt;Раздел&lt;/h2&gt;
+&lt;h3&gt;Подраздел&lt;/h3&gt;</code></pre>
+            <ul>
+                <li><strong>Один h1 на страницу.</strong> Это главный заголовок.</li>
+                <li><strong>Иерархия по порядку.</strong> Нельзя прыгать с h1 на h3 через h2.</li>
+                <li><strong>Не для «жирного».</strong> Заголовки — про смысл, а не про размер шрифта.</li>
+            </ul>
+
+            <h3>Текст</h3>
+            <ul>
+                <li><code>&lt;p&gt;</code> — параграф.</li>
+                <li><code>&lt;strong&gt;</code> — важное выделение (не путать с <code>&lt;b&gt;</code> — просто жирный).</li>
+                <li><code>&lt;em&gt;</code> — смысловое ударение (не путать с <code>&lt;i&gt;</code> — просто курсив).</li>
+                <li><code>&lt;br&gt;</code> — перенос строки (одиночный).</li>
+                <li><code>&lt;hr&gt;</code> — горизонтальная линия (смысловой разделитель).</li>
+            </ul>
+
+            <h3>Списки</h3>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;Пункт маркированного списка&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+    &lt;li&gt;Пункт нумерованного списка&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;dl&gt;
+    &lt;dt&gt;Термин&lt;/dt&gt;
+    &lt;dd&gt;Определение&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+            <ul>
+                <li><code>&lt;ul&gt;</code> — unordered list (маркированный).</li>
+                <li><code>&lt;ol&gt;</code> — ordered list (нумерованный).</li>
+                <li><code>&lt;dl&gt;</code> — description list (список терминов и определений).</li>
+            </ul>
+
+            <h2>Ссылки</h2>
+            <pre><code>&lt;a href="https://example.com"&gt;Внешняя ссылка&lt;/a&gt;
+&lt;a href="lecture1.html"&gt;Внутренняя ссылка&lt;/a&gt;
+&lt;a href="mailto:info@site.ru"&gt;Почта&lt;/a&gt;
+&lt;a href="tel:+79991234567"&gt;Позвонить&lt;/a&gt;
+&lt;a href="#section-2"&gt;Якорь на блок&lt;/a&gt;</code></pre>
+            <ul>
+                <li><code>href</code> — адрес.</li>
+                <li><code>target="_blank"</code> — открыть в новой вкладке (для внешних ссылок).</li>
+                <li><code>rel="noopener"</code> — обязательно добавлять с <code>target="_blank"</code> по безопасности.</li>
+                <li>Текст ссылки должен быть <strong>описательным</strong>: «Скачать прайс», а не «Нажмите здесь».</li>
+            </ul>
+
+            <h2>Изображения</h2>
+            <pre><code>&lt;img src="photo.webp" alt="Девушка улыбается, держит телефон" width="800" height="600"&gt;</code></pre>
+            <ul>
+                <li><code>src</code> — путь к файлу.</li>
+                <li><code>alt</code> — альтернативный текст. <strong>Обязательный атрибут.</strong> Для SEO, скринридеров и «сломанных картинок».</li>
+                <li><code>width</code> и <code>height</code> — размеры. Указывать обязательно — это предотвращает «дёрганье» вёрстки при загрузке (layout shift).</li>
+                <li>Для декоративных картинок — <code>alt=""</code> (пустой, но не отсутствующий).</li>
+            </ul>
+            <p>
+                Хороший alt-текст описывает <strong>смысл</strong>, а не «картинка». Плохо:
+                «alt="фото"». Хорошо: «alt="Студентка работает за ноутбуком в кафе"».
+            </p>
+
+            <h2>Формы</h2>
+            <p>
+                Формы — ключевой элемент рекламного сайта: заявки, подписки, заказы. Все
+                конверсии идут через них.
+            </p>
+            <pre><code>&lt;form action="/submit" method="POST"&gt;
+    &lt;label for="name"&gt;Ваше имя&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" required&gt;
+
+    &lt;label for="email"&gt;Email&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+
+    &lt;label for="message"&gt;Сообщение&lt;/label&gt;
+    &lt;textarea id="message" name="message" rows="4"&gt;&lt;/textarea&gt;
+
+    &lt;button type="submit"&gt;Отправить&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+            <h3>Типы полей <code>&lt;input&gt;</code></h3>
+            <ul>
+                <li><code>type="text"</code> — обычный текст.</li>
+                <li><code>type="email"</code> — email (браузер проверит формат).</li>
+                <li><code>type="tel"</code> — телефон (на мобильном откроется цифровая клавиатура).</li>
+                <li><code>type="password"</code> — пароль (точки вместо символов).</li>
+                <li><code>type="number"</code> — число.</li>
+                <li><code>type="checkbox"</code> — галочка.</li>
+                <li><code>type="radio"</code> — выбор одного из вариантов.</li>
+                <li><code>type="file"</code> — загрузка файла.</li>
+            </ul>
+
+            <h3>Ключевые атрибуты форм</h3>
+            <ul>
+                <li><code>required</code> — поле обязательно. Браузер сам покажет ошибку.</li>
+                <li><code>placeholder</code> — серая подсказка в поле. Не заменяет label!</li>
+                <li><code>disabled</code> — поле недоступно.</li>
+                <li><code>readonly</code> — поле только для чтения (можно выделить, но не менять).</li>
+                <li><code>autocomplete</code> — подсказки браузера (важно для UX).</li>
+                <li><code>name</code> — имя поля. Без него данные не уйдут на сервер.</li>
+                <li><code>id</code> + <code>for</code> у label — связка «подпись ↔ поле». Клик по label фокусирует поле.</li>
+            </ul>
+
+            <blockquote>
+                Правило хороших форм: <strong>у каждого поля есть label</strong>.
+                Placeholder — это не label. Placeholder исчезает при вводе, и пользователь
+                забывает, что должен был ввести.
+            </blockquote>
+
+            <h2>Полезные теги, которые часто забывают</h2>
+            <ul>
+                <li><code>&lt;video&gt;</code> и <code>&lt;audio&gt;</code> — встроенные медиа с контролами.</li>
+                <li><code>&lt;iframe&gt;</code> — встраивание (YouTube, карты).</li>
+                <li><code>&lt;details&gt;</code> + <code>&lt;summary&gt;</code> — нативный «аккордеон» без JavaScript.</li>
+                <li><code>&lt;mark&gt;</code> — выделение текста маркером.</li>
+                <li><code>&lt;progress&gt;</code> — прогресс-бар.</li>
+                <li><code>&lt;dialog&gt;</code> — модальное окно.</li>
+            </ul>
+
+            <h2>Итоги лекции</h2>
+            <ul>
+                <li>HTML — язык <strong>разметки</strong>, а не программирования. Он задаёт структуру.</li>
+                <li>Минимальный документ: <code>doctype + html + head + body</code>.</li>
+                <li>Тег = ключевое слово, атрибут = свойство, элемент = тег + контент + атрибуты.</li>
+                <li>HTML5 дал семантические теги: <code>header, nav, main, article, section, aside, footer</code>.</li>
+                <li>Семантика = SEO + доступность. Роботы и скринридеры читают HTML, а не CSS.</li>
+                <li><code>img</code> требует <code>alt</code> и <code>width/height</code>. <code>a</code> — осмысленный текст.</li>
+                <li>В формах — <strong>label</strong> для каждого поля, <code>type</code> по задаче, <code>required</code> для обязательных.</li>
+            </ul>
+
+            <nav class="lecture-nav">
+                <a href="module3.html">
+                    <span class="label">← Назад</span>
+                    <span class="title">К списку лекций модуля</span>
+                </a>
+                <a href="lecture10.html" class="next">
+                    <span class="label">Следующая →</span>
+                    <span class="title">Лекция 10. Стилизация: базовый CSS3</span>
+                </a>
+            </nav>
+        </article>
+
+        <aside class="lecture-sidebar">
+            <div class="sidebar-block">
+                <h4>Модуль 3</h4>
+                <div class="module-progress"><span style="width: 20%;"></span></div>
+                <div class="progress-label">1 из 5 лекций</div>
+                <ul class="lecture-list">
+                    <li><a href="lecture9.html" class="current"><span class="lec-num">09</span>Анатомия страницы: HTML5</a></li>
+                    <li><a href="lecture10.html"><span class="lec-num">10</span>Стилизация: CSS3</a></li>
+                    <li><a href="lecture11.html"><span class="lec-num">11</span>Flexbox и CSS Grid</a></li>
+                    <li><a href="lecture12.html"><span class="lec-num">12</span>Адаптивность: Media Queries</a></li>
+                    <li><a href="lecture13.html"><span class="lec-num">13</span>JavaScript и анимации</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-block">
+                <h4>О курсе</h4>
+                <p style="font-size:14px;color:var(--text-muted);margin:0;">
+                    Практический курс для дизайнеров-рекламистов: от аналитики до запуска
+                    цифрового продукта.
+                </p>
+            </div>
+        </aside>
+
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="container">© 2026 Web & Design — курс для 3 курса «Реклама и дизайн»</div>
+</footer>
+
+</body>
+</html>
